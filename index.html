@@ -344,6 +344,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 12px;
     }
 
     .pricing-head strong {
@@ -355,6 +356,30 @@
       color: #718198;
       font-size: 13px;
       font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pricing-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid #cfe1f4;
+      border-radius: 9px;
+      background: #fff;
+      color: #1769e0;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pricing-download svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
     }
 
     .pricing-list {
@@ -464,9 +489,10 @@
       bottom: 0;
       width: 1080px;
       height: 150px;
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
       align-items: center;
-      justify-content: space-between;
+      gap: 24px;
       padding: 0 70px;
       color: white;
       background: linear-gradient(110deg, #0d2d59 0%, #123c75 62%, #1769b9 100%);
@@ -501,37 +527,382 @@
     .contact {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 9px;
       position: relative;
       z-index: 2;
+      width: 220px;
+      height: 52px;
+      min-width: 220px;
+      max-width: 220px;
+      justify-content: center;
+      flex: 0 0 220px;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 10px;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(7, 125, 62, .22);
+    }
+
+    .contact > div:last-child {
+      min-width: 0;
+      flex: 0 0 auto;
     }
 
     .wa {
-      width: 55px;
-      height: 55px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      border-radius: 16px;
-      background: var(--lime);
-      color: #16361d;
+      flex: 0 0 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.18);
+      color: white;
     }
 
-    .wa svg { width: 29px; height: 29px; }
+    .wa svg { width: 21px; height: 21px; }
 
     .contact-label {
-      color: #bdd0e6;
-      font-size: 12.5px;
-      margin-bottom: 2px;
+      display: none;
+      white-space: nowrap;
     }
 
     .contact-number {
-      font: 800 23px "Manrope", sans-serif;
-      letter-spacing: .2px;
+      color: white;
+      font: 800 15px "Manrope", sans-serif;
+      letter-spacing: .1px;
+      white-space: nowrap;
     }
 
-    @media (max-width: 1090px) {
+    @media (max-width: 1090px) and (min-width: 701px) {
       body { display: block; background: white; }
-      .flyer { transform-origin: top left; transform: scale(calc(100vw / 1080)); }
+      .flyer {
+        transform-origin: top left;
+        transform: scale(calc(100vw / 1080));
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        display: block;
+        min-height: 100vh;
+        background: #edf5fc;
+      }
+
+      .flyer {
+        width: 100%;
+        height: 1180px;
+        min-height: 1180px;
+        overflow: hidden;
+      }
+
+      .topbar {
+        top: 22px;
+        left: 20px;
+        right: 20px;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: 17px;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+
+      .brand-mark svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .badge {
+        height: 36px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+
+      .badge i {
+        width: 7px;
+        height: 7px;
+        box-shadow: 0 0 0 3px #e6f8e9;
+      }
+
+      .hero {
+        top: 105px;
+        left: 20px;
+        width: calc(100% - 40px);
+      }
+
+      .eyebrow {
+        margin-bottom: 11px;
+        font-size: 11px;
+        letter-spacing: 1.7px;
+      }
+
+      .eyebrow:before {
+        width: 24px;
+      }
+
+      h1 {
+        max-width: 100%;
+        font-size: clamp(38px, 11vw, 52px);
+        line-height: 1.02;
+        letter-spacing: -2.5px;
+      }
+
+      .hero-copy {
+        width: 100%;
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+
+      .mockup-wrap {
+        left: 50%;
+        right: auto;
+        top: 400px;
+        width: 520px;
+        height: 330px;
+        transform: translateX(-50%);
+      }
+
+      .glow {
+        width: 380px;
+        height: 240px;
+        right: 50px;
+        top: 40px;
+      }
+
+      .browser {
+        right: 4px;
+        width: 390px;
+        height: 280px;
+        border-width: 6px;
+        border-radius: 17px;
+      }
+
+      .browser-bar {
+        height: 32px;
+      }
+
+      .url {
+        width: 180px;
+        height: 16px;
+      }
+
+      .site {
+        height: 236px;
+      }
+
+      .site-copy {
+        padding: 24px 0 20px 24px;
+      }
+
+      .site-logo {
+        width: 58px;
+        height: 9px;
+        margin-bottom: 24px;
+      }
+
+      .site-kicker {
+        width: 70px;
+        height: 7px;
+      }
+
+      .site-title {
+        width: 175px;
+        height: 38px;
+        margin-bottom: 25px;
+      }
+
+      .site-button {
+        width: 72px;
+        height: 24px;
+      }
+
+      .phone {
+        left: 30px;
+        width: 150px;
+        height: 285px;
+        border-width: 6px;
+        border-radius: 24px;
+      }
+
+      .phone-screen {
+        border-radius: 15px;
+        padding: 12px 9px;
+      }
+
+      .phone-notch {
+        width: 42px;
+        height: 7px;
+        margin-bottom: 12px;
+      }
+
+      .phone-hero {
+        height: 82px;
+        margin-bottom: 10px;
+      }
+
+      .phone-line {
+        height: 6px;
+        margin-bottom: 6px;
+      }
+
+      .phone-card {
+        height: 45px;
+        gap: 5px;
+        margin-top: 12px;
+      }
+
+      .pricing {
+        left: 20px;
+        bottom: 150px;
+        width: calc(100% - 40px);
+      }
+
+      .pricing-head strong {
+        font-size: 14px;
+      }
+
+      .pricing-head {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .pricing-head span {
+        display: inline;
+        font-size: 9px;
+      }
+
+      .pricing-download {
+        min-height: 29px;
+        padding: 0 8px;
+        font-size: 9px;
+      }
+
+      .pricing-list {
+        gap: 7px;
+      }
+
+      .price-card {
+        height: 112px;
+        padding: 12px 9px;
+        border-radius: 12px;
+      }
+
+      .price-card.featured:after {
+        right: 7px;
+        height: 16px;
+        font-size: 7px;
+      }
+
+      .price-card .package {
+        font-size: 9px;
+      }
+
+      .price-card .price {
+        font-size: clamp(16px, 5vw, 20px);
+        margin: 6px 0;
+      }
+
+      .price-card .detail {
+        font-size: 8.5px;
+        line-height: 1.25;
+      }
+
+      .extra-service {
+        left: 20px;
+        right: 20px;
+        bottom: 128px;
+        text-align: center;
+        font-size: 8.5px;
+      }
+
+      .cta {
+        width: 100%;
+        height: 118px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 205px;
+        align-items: center;
+        gap: 8px;
+        padding: 0 14px;
+      }
+
+      .cta-text {
+        max-width: 160px;
+      }
+
+      .cta-text span {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .cta-text strong {
+        font-size: 15px;
+        line-height: 1.2;
+      }
+
+      .contact {
+        width: 205px;
+        height: 48px;
+        min-width: 205px;
+        max-width: 205px;
+        gap: 7px;
+        padding: 7px 10px;
+        border: 0;
+        border-radius: 10px;
+        background: #25d366;
+      }
+
+      .wa {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        border-radius: 8px;
+      }
+
+      .wa svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .contact-label {
+        display: none;
+      }
+
+      .contact-number {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .cta {
+        grid-template-columns: minmax(0, 1fr) 188px;
+        padding: 0 10px;
+      }
+
+      .cta-text {
+        max-width: 125px;
+      }
+
+      .cta-text strong {
+        font-size: 14px;
+      }
+
+      .contact {
+        width: 188px;
+        min-width: 188px;
+        max-width: 188px;
+      }
+
+      .contact-number {
+        font-size: 12px;
+      }
     }
 
     @media print {
@@ -597,23 +968,28 @@
     <section class="pricing">
       <div class="pricing-head">
         <strong>PILIH PAKET WEBSITE</strong>
-        <span>*Termasuk desain responsif & revisi</span>
+        <a class="pricing-download" href="Pricelist_Pembuatan_Website.xlsx" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/>
+          </svg>
+          Unduh pricelist
+        </a>
       </div>
       <div class="pricing-list">
         <article class="price-card">
-          <span class="package">Landing Page</span>
-          <strong class="price">Mulai 750rb</strong>
-          <span class="detail">1-3 halaman • Mobile friendly • CTA WhatsApp</span>
-        </article>
-        <article class="price-card featured">
-          <span class="package">Business Website</span>
-          <strong class="price">Mulai 1,5jt</strong>
-          <span class="detail">Sampai 5 halaman • Company profile • SEO dasar</span>
+          <span class="package">Landing Page / UMKM</span>
+          <strong class="price">Rp5.000.000</strong>
+          <span class="detail">Single page • Galeri • WhatsApp & Maps</span>
         </article>
         <article class="price-card">
-          <span class="package">Toko / Custom</span>
-          <strong class="price">Mulai 2,5jt</strong>
-          <span class="detail">Toko online • Portofolio • Sistem sesuai kebutuhan</span>
+          <span class="package">LMS Moodle Starter</span>
+          <strong class="price">Rp7.000.000</strong>
+          <span class="detail">Setup Moodle • Fitur belajar • Hosting 1 tahun</span>
+        </article>
+        <article class="price-card">
+          <span class="package">Company Profile</span>
+          <strong class="price">Rp12.000.000</strong>
+          <span class="detail">Profil, layanan, portofolio • Form kontak</span>
         </article>
       </div>
     </section>
@@ -624,7 +1000,7 @@
         <span>Mulai konsultasi gratis</span>
         <strong>Wujudkan Website Sekarang!</strong>
       </div>
-      <div class="contact">
+      <a class="contact" href="https://wa.me/6282280680183?text=Halo%2C%20saya%20tertarik%20menggunakan%20jasa%20pembuatan%20website." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp untuk jasa pembuatan website">
         <div class="wa" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.49 0 .13 5.36.13 11.95c0 2.11.55 4.17 1.59 5.99L.05 24l6.2-1.63a11.98 11.98 0 0 0 5.83 1.49h.01c6.58 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.51-8.43ZM12.09 21.8h-.01a9.95 9.95 0 0 1-5.07-1.39l-.36-.22-3.68.97.98-3.59-.24-.37a9.91 9.91 0 0 1-1.52-5.25c0-5.48 4.46-9.94 9.95-9.94a9.89 9.89 0 0 1 7.03 2.91 9.87 9.87 0 0 1 2.91 7.04c-.01 5.48-4.47 9.84-9.99 9.84Zm5.45-7.45c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.23 5.11 4.53.71.31 1.27.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
@@ -634,7 +1010,7 @@
           <div class="contact-label">Hubungi kami</div>
           <div class="contact-number">0822-8068-0183</div>
         </div>
-      </div>
+      </a>
     </footer>
   </main>
 </body>
